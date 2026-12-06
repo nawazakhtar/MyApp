@@ -6,7 +6,7 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   globalTimeout: 60 * 60 * 1000,
   retries: process.env.CI ? 2 : 0,
-  workers: process.env.CI ? 1 : undefined,
+  workers: process.env.CI ? 2 : undefined,
   reporter: process.env.CI ? 'blob' : 'html',
   use: {
     baseURL: process.env.BASE_URL ?? 'https://www.sigfig.com/site/#/home/am',
