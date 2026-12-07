@@ -1,4 +1,11 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import { defineConfig, devices } from '@playwright/test';
+
+const envPath = path.resolve(process.cwd(), '.env');
+if (fs.existsSync(envPath)) {
+  process.loadEnvFile(envPath);
+}
 
 export default defineConfig({
   testDir: './src/tests',
@@ -9,7 +16,7 @@ export default defineConfig({
   workers: process.env.CI ? 2 : undefined,
   reporter: process.env.CI ? 'blob' : 'html',
   use: {
-    baseURL: process.env.BASE_URL ?? 'https://www.sigfig.com/site/#/home/am',
+    baseURL: process.env.BASE_URL,
     trace: 'on-first-retry',
     screenshot: 'off',
     video: 'retain-on-failure',
