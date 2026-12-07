@@ -26,4 +26,11 @@ export class HomePage extends BasePage {
     async navigateToMadlibsPage() {
         await this.investWithSigfig.click();
     }
+
+    /**
+     * Starts the onboarding questionnaire from the bottom "Let's Get Started" CTA.
+     */
+    async navigateFromLetsGetStarted() {
+        await this.letsGetStartedButton.click();
+    }
 }

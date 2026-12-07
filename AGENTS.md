@@ -4,10 +4,10 @@ These rules apply to all test planning, test generation, Page Object edits, and 
 
 ## Architecture & Conventions
 
-- **Page Object Model (POM) Required:** Put page locators and user-facing page actions inside `src/pages/` extending `BasePage`. Never scatter raw selectors inside `tests/*.spec.ts`.
+- **Page Object Model (POM) Required:** Put page locators and user-facing page actions inside `src/pages/` extending `BasePage`. Never scatter raw selectors inside `src/tests/*.spec.ts`.
 - **Use Dropdown Helper:** When selecting an option from a UI dropdown, use `this.selectDropdownByText(dropdown, optionText, scope?)` from `BasePage` instead of duplicating dropdown click-and-select steps in Page Objects or specs.
-- **Fixtures First:** Import `test` and `expect` from `../src/fixtures/testFixtures` instead of `@playwright/test` directly so specs reuse shared Page Object fixtures.
-- **Keep `tests/seed.spec.ts` Clean:** Preserve `tests/seed.spec.ts` as the clean bootstrap entry point for exploratory planning.
+- **Fixtures First:** Import `test` and `expect` from `../fixtures/testFixtures` (or `@fixtures/testFixtures`) instead of `@playwright/test` directly so specs reuse shared Page Object fixtures.
+- **Keep `src/tests/seed.spec.ts` Clean:** Preserve `src/tests/seed.spec.ts` as the clean bootstrap entry point for exploratory planning.
 
 ## Locator & Waiting Standards
 

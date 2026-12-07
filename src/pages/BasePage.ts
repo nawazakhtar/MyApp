@@ -21,9 +21,20 @@ export class BasePage {
         await expect(this.page).toHaveURL(expected);
   }
 
-  async selectDropdownByText(dropdown : Locator, optionText : string, scope : Locator | Page = this.page) {
+  private escapeRegExp(value: string): string {
+    return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  }
 
+  async selectDropdownByText(
+    dropdown: Locator,
+    optionText: string | RegExp,
+    scope: Locator | Page = this.page
+  ) {
     await dropdown.click();
-    await scope.getByRole('option', { name : optionText}).click();
+    const nameMatcher =
+      typeof optionText === 'string'
+        ? new RegExp(`^${this.escapeRegExp(optionText)}(?:\\.|\\s|$)`, 'i')
+        : optionText;
+    await scope.getByRole('option', { name: nameMatcher }).click();
   }
 }

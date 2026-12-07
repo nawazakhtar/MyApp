@@ -11,7 +11,7 @@ export default defineConfig({
   use: {
     baseURL: process.env.BASE_URL ?? 'https://www.sigfig.com/site/#/home/am',
     trace: 'on-first-retry',
-    screenshot: 'only-on-failure',
+    screenshot: 'off',
     video: 'retain-on-failure',
     actionTimeout: 10_000,
     navigationTimeout: 30_000,
